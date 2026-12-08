@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizeConfig,assignWeapon,selectWeapon,cycleSlot} from '../src/persistence/config.js';
+import {canStartVirtualAction,TRANSITION_DURATION,attachmentAt} from '../src/weapons/actionState.js';
+import {actor,jump} from '../src/core/simulation.js';
+import {gearIcon,iconGrid,gearSlots} from '../src/ui/equipmentPanels.js';
+import {CATALOG,GEMS} from '../src/weapons/definitions.js';
+test('scroll cycles assigned slots both directions, skips empties and wraps',()=>{const state=normalizeConfig();assert.equal(cycleSlot(state,1),null);assignWeapon(state,0,'bow');assignWeapon(state,2,'mace');assert.equal(cycleSlot(state,1),0);assert.equal(cycleSlot(state,-1),2);selectWeapon(state,0);assert.equal(cycleSlot(state,1),2);assert.equal(cycleSlot(state,-1),2);selectWeapon(state,2);assert.equal(cycleSlot(state,1),0);});
+test('all ranged fantasy actions require aim; melee does not',()=>{for(const item of Object.values(CATALOG)){assert.equal(canStartVirtualAction(item.category,false),item.category==='melee');assert(canStartVirtualAction(item.category,true));}assert(TRANSITION_DURATION<=.2);assert.equal(attachmentAt(0,2,.5),2);});
+test('first and second jumps distinct, third jump rejected',()=>{const a=actor();assert(jump(a));assert.equal(a.jumps,1);assert(jump(a));assert.equal(a.jumps,2);assert(!jump(a));});
+test('SVG cards render for every registered item and gem, valid selection and disabled states',()=>{for(const id of [...Object.keys(CATALOG),...Object.keys(GEMS),'double cloud','double wings','idle','action katana'])assert.match(gearIcon(id),/<svg.*<path d="[^"<>]+"/);const grid=iconGrid([{id:'bow',label:'Bow'},{id:'mace',label:'Mace',disabled:true}],'bow','data-item');assert.match(grid,/data-item="bow" aria-pressed="true"/);assert.match(grid,/data-item="mace"[^>]*disabled/);assert.match(gearSlots(normalizeConfig(),'data-slot'),/data-slot="2"/);});

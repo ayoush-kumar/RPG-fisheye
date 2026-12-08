@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#080b16" />
+    <title>Project FishEye — Combat Prototype</title>
+  </head>
+  <body>
+    <main id="app">
+      <section id="main-menu" class="main-menu" aria-label="Main menu"><div class="menu-shell"><div class="menu-kicker">DEVELOPMENT BUILD / 06.1</div><h1>PROJECT<br>FISHEYE<span>.</span></h1><p>Choose a training module.</p><div class="mode-grid"><button id="enter-arena" class="mode-card"><small>01 / PLAYABLE</small><strong>Arena</strong><span>Combat and movement sandbox →</span></button><button disabled class="mode-card"><small>02 / RESERVED</small><strong>Character Creation</strong><span>Coming later</span></button><button id="weapon-mode" class="mode-card"><small>03 / PLAYABLE</small><strong>Weapon Codex</strong><span>Equipment guidebook →</span></button><button disabled class="mode-card"><small>04 / RESERVED</small><strong>Environment Testing</strong><span>Coming later</span></button><button id="inventory-mode" class="mode-card"><small>05 / PLAYABLE</small><strong>Game Inventory</strong><span>Inventory laboratory →</span></button><button id="attribute-mode" class="mode-card"><small>06 / PLAYABLE</small><strong>Character Lab</strong><span>Attributes and animation library →</span></button><button id="controls-mode" class="mode-card"><small>07 / PLAYABLE</small><strong>Character Controls</strong><span>Customize key bindings →</span></button><button id="playground-mode" class="mode-card"><small>08 / PLAYABLE</small><strong>Equipment Playground</strong><span>Static character and equipment workbench →</span></button><button id="config-mode" class="mode-card"><small>09 / PLAYABLE</small><strong>Configuration</strong><span>Debug, import and export →</span></button></div><footer>FISHEYE LABS · LOCAL PROTOTYPE</footer></div></section><button id="return-menu" class="return-menu">← Main menu</button><canvas id="game-canvas" aria-label="3D game canvas"></canvas>
+      <div class="game-label" aria-hidden="true">
+        <span class="status-dot"></span>
+        PROJECT FISHEYE
+      </div>
+      <div class="controls-hint" aria-label="Movement controls">
+        <span><kbd>WASD</kbd> Move</span>
+        <span><kbd>Shift</kbd> Run</span>
+        <span><kbd>E</kbd> Jump</span>
+        <span><kbd>C</kbd> Crouch</span>
+        <span><kbd>F</kbd> Attack</span>
+        <span><kbd>Space</kbd> Roll</span>
+      </div>
+      <div class="touch-controls" aria-label="Touch controls">
+        <div id="move-stick" class="move-stick" aria-label="Movement joystick">
+          <div id="move-stick-knob" class="move-stick-knob"></div>
+        </div>
+        <div class="action-buttons">
+          <button id="jump-button" class="action-button jump-button" type="button" aria-label="Jump">JUMP</button>
+          <button id="crouch-button" class="action-button crouch-button" type="button" aria-label="Crouch">CROUCH</button>
+          <button id="run-button" class="action-button run-button" type="button" aria-label="Run">RUN</button>
+          <button id="dodge-button" class="action-button dodge-button" type="button" aria-label="Dodge">↻</button>
+          <button id="action-button" class="action-button action-button-main" type="button" aria-label="Action">ATTACK</button>
+        </div>
+      </div>
+      <div class="character-selector" aria-label="Character selector">
+        <button class="character-option is-active" data-character="CharA0" type="button">Ranger</button>
+        <button class="character-option" data-character="CharA1" type="button">Sentinel</button>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
